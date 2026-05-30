@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم البرمجيات | UPL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #2F4156;
+            --navy-deep: #1a2a38;
+            --teal: #567C8D;
+            --teal-light: #6e98ad;
+            --beige: #F5EFEB;
+            --accent: #e8a87c;
+            --accent2: #7eb8a4;
+            --white: #FFFFFF;
+            --card-bg: #ffffff;
+            --text-muted: #7a8b99;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #f0f4f8;
+            font-family: 'Cairo', sans-serif;
+            color: var(--navy);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAVBAR (Glassmorphic & Fixed) ─── */
+        .navbar {
+            background: rgba(26, 42, 56, 0.75); /* لون شفاف متناسق مع الهوية */
+            backdrop-filter: blur(12px); /* تأثير الضباب الزجاجي */
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed; /* تثبيت الناف بار أثناء السكرول */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-b: 1px solid rgba(255, 255, 255, 0.08); /* حدود ناعمة جداً */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-family: 'Space Mono', monospace;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .navbar-brand span { color: var(--accent); }
+        
+        .nav-back {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08); /* كبسولة زجاجية خفيفة */
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-back i {
+            transition: transform 0.3s ease;
+        }
+        .nav-back:hover { 
+            color: var(--navy-deep); 
+            background: var(--white);
+            border-color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+        .nav-back:hover i {
+            transform: translateX(4px); /* حركة السهم اللطيفة عند الـ Hover */
+        }
+
+        /* ─── HERO (With Tech Background Image) ─── */
+        .hero {
+            /* دمج الألوان المتدرجة مع صورة خلفية تكنولوجية مجردة وناعمة */
+            background: linear-gradient(135deg, rgba(26, 42, 56, 0.93) 0%, rgba(47, 65, 86, 0.88) 50%, rgba(58, 90, 114, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* تأثير Parallax مذهل عند السكرول */
+            padding: 150px 40px 100px; /* زيادة الـ Padding العلوي لأن الناف بار أصبح Fixed */
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 60px 60px;
+            margin-bottom: 50px;
+        }
+
+        /* Code rain background effect */
+       
+        /* Floating shapes */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(126,184,164,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px; left: -100px;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(232,168,124,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -80px; right: 10%;
+            animation: pulse-glow 4s ease-in-out infinite 2s;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .hero-text { flex: 1; }
+        .hero-eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 30px; height: 2px;
+            background: var(--accent);
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .hero h1 span { color: var(--accent2); }
+        .hero p {
+            color: rgba(255,255,255,0.75);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 36px;
+        }
+        .stat-item { text-align: center; }
+        .stat-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Hero illustration */
+        .hero-illustration {
+            flex-shrink: 0;
+            width: 320px;
+            height: 220px;
+            position: relative;
+        }
+
+        .mock-editor {
+            background: #1e2d3d;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .editor-bar {
+            background: #152232;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-r { background: #ff6b6b; }
+        .dot-y { background: #ffd166; }
+        .dot-g { background: #06d6a0; }
+        .editor-body { padding: 16px; font-family: 'Space Mono', monospace; font-size: 9px; line-height: 1.8; }
+        .c-purple { color: #c678dd; }
+        .c-blue { color: #61afef; }
+        .c-green { color: #98c379; }
+        .c-orange { color: #e5c07b; }
+        .c-gray { color: #5c6370; }
+        .c-white { color: #abb2bf; }
+
+        /* ─── FILTERS ─── */
+        .filters-section {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+        .filters-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(86,124,141,0.3);
+            background: white;
+            color: var(--teal);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .filter-btn .fi-emoji { font-size: 1rem; }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(47,65,86,0.25);
+        }
+
+        /* ─── GRID ─── */
+        .projects-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        /* ─── PROJECT CARD ─── */
+        .sw-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(47,65,86,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: card-in 0.5s ease both;
+        }
+        @keyframes card-in {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sw-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(47,65,86,0.18);
+        }
+        .sw-card:hover .card-action-btn {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+        .sw-card:hover .card-cover-overlay {
+            opacity: 1;
+        }
+
+        /* Card Cover */
+        .card-cover {
+            height: 160px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .card-cover-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .card-cover-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Cover gradients by category */
+        .cover-web    { background: linear-gradient(135deg, #2F4156 0%, #567C8D 100%); }
+        .cover-mobile { background: linear-gradient(135deg, #1a3a4a 0%, #2e7d8c 100%); }
+        .cover-ai     { background: linear-gradient(135deg, #2d1b4e 0%, #6b3f9e 60%, #c678dd 100%); }
+        .cover-game   { background: linear-gradient(135deg, #1a3a1a 0%, #2e7d4a 100%); }
+        .cover-desktop{ background: linear-gradient(135deg, #3a2810 0%, #8d5c1f 100%); }
+
+        /* Cover icon / mock pattern */
+        .cover-icon {
+            font-size: 4rem;
+            opacity: 0.25;
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+        }
+        .cover-grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .cover-main-icon {
+            font-size: 3rem;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+        }
+
+        /* Badge */
+        .card-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 3;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(8px);
+        }
+        .badge-gold   { background: rgba(232,168,124,0.95); color: #6b3a00; }
+        .badge-green  { background: rgba(126,184,164,0.95); color: #0f3d2a; }
+        .badge-blue   { background: rgba(97,175,239,0.95); color: #00274d; }
+        .badge-purple { background: rgba(198,120,221,0.85); color: #2d004d; }
+
+        /* Card Body */
+        .card-body {
+            padding: 22px 22px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-category-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            flex: 1;
+            margin-bottom: 16px;
+        }
+
+        /* Tech tags */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .tech-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Space Mono', monospace;
+        }
+        .tag-php     { background: #f0e8ff; color: #5b21b6; }
+        .tag-js      { background: #fefce8; color: #92400e; }
+        .tag-python  { background: #ecfdf5; color: #065f46; }
+        .tag-mobile  { background: #eff6ff; color: #1d4ed8; }
+        .tag-db      { background: #fff1f2; color: #9f1239; }
+        .tag-default { background: #f1f5f9; color: #475569; }
+
+        /* Action button */
+        .card-action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px;
+            border-radius: 14px;
+            border: 1.5px solid var(--teal);
+            background: transparent;
+            color: var(--teal);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        /* Filter fade animation */
+        .sw-card.hidden {
+            display: none;
+        }
+        .sw-card.fade-out {
+            animation: fade-out 0.2s ease forwards;
+        }
+        .sw-card.fade-in {
+            animation: card-in 0.35s ease both;
+        }
+        @keyframes fade-out {
+            to { opacity: 0; transform: scale(0.96); }
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--beige); }
+        ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 10px; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .hero-illustration { display: none; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero-stats { gap: 20px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .navbar { padding: 14px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="{% url 'home' %}">U<span>P</span>L</a>
+    <a href="{% url 'home' %}" class="nav-back">
+        العودة للرئيسية
+        <i class="fas fa-arrow-left"></i>
+    </a>
+</nav>
+
+<header class="hero">
+   
+
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-eyebrow">Software Department</div>
+            <h1>مشاريع قسم<br><span>البرمجيات</span></h1>
+            <p>استعرض حلولاً برمجية مبتكرة من إبداع طلابنا — من تطبيقات الويب والموبايل إلى أنظمة الذكاء الاصطناعي والألعاب.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num">12+</span>
+                    <span class="stat-label">مشروع منجز</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">5</span>
+                    <span class="stat-label">تخصصات</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">30+</span>
+                    <span class="stat-label">طالب مشارك</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-illustration">
+            <div class="mock-editor">
+                <div class="editor-bar">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                </div>
+                <div class="editor-body">
+<span class="c-purple">import</span> <span class="c-blue">{ Project }</span> <span class="c-purple">from</span> <span class="c-green">'@upl/core'</span><br>
+<br>
+<span class="c-purple">const</span> <span class="c-blue">hospital</span> <span class="c-white">= new</span> <span class="c-orange">Project</span><span class="c-white">({</span><br>
+<span class="c-white">  name:</span> <span class="c-green">'SmartHMS'</span><span class="c-white">,</span><br>
+<span class="c-white">  stack:</span> <span class="c-white">[</span><span class="c-green">'Laravel'</span><span class="c-white">,</span> <span class="c-green">'Vue'</span><span class="c-white">],</span><br>
+<span class="c-white">  status:</span> <span class="c-green">'✓ Ready'</span><br>
+<span class="c-white">})</span><br>
+<br>
+<span class="c-gray">// 12 projects and counting...</span><br>
+<span class="c-blue">export default</span> <span class="c-white">hospital</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="filters-section">
+    <div class="filters-wrap">
+        <button class="filter-btn active" data-filter="all">
+            <span class="fi-emoji">🌐</span> الكل
+        </button>
+        <button class="filter-btn" data-filter="web">
+            <span class="fi-emoji">💻</span> تطبيقات ويب
+        </button>
+        <button class="filter-btn" data-filter="mobile">
+            <span class="fi-emoji">📱</span> تطبيقات موبايل
+        </button>
+        <button class="filter-btn" data-filter="ai">
+            <span class="fi-emoji">🤖</span> ذكاء اصطناعي
+        </button>
+        <button class="filter-btn" data-filter="desktop">
+            <span class="fi-emoji">🖥️</span> سطح مكتب
+        </button>
+        <button class="filter-btn" data-filter="game">
+            <span class="fi-emoji">🎮</span> ألعاب
+        </button>
+    </div>
+</div>
+
+<div class="projects-grid" id="projectsGrid">
+    {% for project in projects %}
+    
+    <div class="sw-card" 
+         data-category="{% if 'رواد' in project.title or 'التعلم' in project.title %}web{% elif 'مساري' in project.title or 'النقل' in project.title %}mobile{% elif 'المشاعر' in project.title or 'محلل' in project.title %}ai{% elif 'المخزون' in project.title or 'المستودعات' in project.title %}desktop{% elif 'الرياضيات' in project.title or 'لعبة' in project.title %}game{% else %}web{% endif %}" 
+         style="animation-delay: 0.1s">
+        
+        <div class="card-cover">
+            {% if 'مساري' in project.title or 'النقل' in project.title %}
+                <div class="card-cover-bg cover-mobile">
+                    <div class="cover-grid-pattern"></div>
+                    <i class="fas fa-bus cover-icon"></i>
+                    <i class="fas fa-mobile-alt cover-main-icon"></i>
+            {% elif 'المشاعر' in project.title or 'محلل' in project.title %}
+                <div class="card-cover-bg cover-ai">
+                    <div class="cover-grid-pattern"></div>
+                    <i class="fas fa-comments cover-icon"></i>
+                    <i class="fas fa-brain cover-main-icon"></i>
+            {% elif 'المخزون' in project.title or 'المستودعات' in project.title %}
+                <div class="card-cover-bg cover-desktop">
+                    <div class="cover-grid-pattern"></div>
+                    <i class="fas fa-warehouse cover-icon"></i>
+                    <i class="fas fa-desktop cover-main-icon"></i>
+            {% elif 'الرياضيات' in project.title or 'لعبة' in project.title %}
+                <div class="card-cover-bg cover-game">
+                    <div class="cover-grid-pattern"></div>
+                    <i class="fas fa-graduation-cap cover-icon"></i>
+                    <i class="fas fa-gamepad cover-main-icon"></i>
+            {% else %}
+                <div class="card-cover-bg cover-web">
+                    <div class="cover-grid-pattern"></div>
+                    <i class="fas fa-book-open cover-icon"></i>
+                    <i class="fas fa-chalkboard-teacher cover-main-icon"></i>
+            {% endif %}
+                <div class="card-cover-overlay"></div>
+            </div>
+        </div>
+
+        {% if 'تخرج' in project.project_type %}
+            <div class="card-badge badge-gold">
+                <i class="fas fa-star"></i> مشروع مميز
+            </div>
+        {% else %}
+            <div class="card-badge badge-green">
+                <i class="fas fa-lock-open"></i> مشروع فصلي
+            </div>
+        {% endif %}
+
+        <div class="card-body">
+            <div class="card-category-label">المشرف: {{ project.supervisor }}</div>
+            <div class="card-title">{{ project.title }}</div>
+            
+            <div class="card-desc">
+                {% if project.description %}
+                    {{ project.description }}
+                {% else %}
+                    مشروع متميز تم تطويره باستخدام أحدث التقنيات البرمجية لتلبية متطلبات سوق العمل.
+                {% endif %}
+            </div>
+            
+            <div class="tech-stack">
+                <span class="tech-tag tag-generic">{{ project.environment_used }}</span>
+            </div>
+            
+            {% if project.documentation %}
+                <a href="{{ project.documentation.url }}" class="card-action-btn" download>
+                    <i class="fas fa-download"></i> تحميل التوثيق
+                </a>
+            {% else %}
+                <a href="#" class="card-action-btn" style="background: #e9ecef; color: #6c757d; cursor: not-allowed;" onclick="return false;">
+                    <i class="fas fa-times-circle"></i> التوثيق غير متوفر
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center my-5 w-100">
+        <p class="alert alert-info" style="border-radius: 15px; font-family: 'Cairo', sans-serif;">لا يوجد مشاريع مضافة حالياً في قاعدة البيانات.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    // ── FILTER LOGIC ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.sw-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.dataset.filter;
+
+            cards.forEach((card, i) => {
+                const cat = card.dataset.category;
+                const show = filter === 'all' || cat === filter;
+
+                if (show) {
+                    card.classList.remove('hidden');
+                    card.style.animationDelay = (i * 0.06) + 's';
+                    card.classList.remove('fade-out');
+                    void card.offsetWidth; // reflow
+                    card.classList.add('fade-in');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    // ── STAGGERED ENTRANCE on load ──
+    cards.forEach((card, i) => {
+        card.style.animationDelay = (0.05 + i * 0.08) + 's';
+    });
+
+    // ── NAVBAR DYNAMIC STYLE ON SCROLL ──
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(26, 42, 56, 0.95)'; // تصبح الخلفية معتمة أكثر عند النزول لحماية المحتوى الخلفي
+            navbar.style.padding = '12px 60px'; // تقليص الارتفاع قليلاً لشكل رشق واحترافي
+        } else {
+            navbar.style.background = 'rgba(26, 42, 56, 0.75)';
+            navbar.style.padding = '16px 60px';
+        }
+    });
+</script>
+</body>
+</html>
